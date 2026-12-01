@@ -209,11 +209,14 @@ p { color: var(--muted); }
 .case-card::after { content: ""; position: absolute; width: 180px; height: 180px; right: -90px; bottom: -100px; border-radius: 50%; background: radial-gradient(circle, rgba(186,170,255,.12), transparent 68%); }
 .case-number { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: #10192b; background: var(--accent); font-size: .8rem; font-weight: 500; margin-bottom: 1.2rem; }
 .case-card h3 { margin-bottom: .8rem; font-size: 1.28rem; }
-.case-featured { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-areas: "number details" "kicker details" "title details" "summary details"; column-gap: 4rem; align-items: start; padding: 2rem; border-color: rgba(169,192,255,.3); background: linear-gradient(135deg, rgba(169,192,255,.1), rgba(186,170,255,.08) 55%, rgba(255,255,255,.025)); }
+.case-featured { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-areas: "number details" "kicker details" "title details" "summary details" "route details"; column-gap: 4rem; align-items: start; padding: 2rem; border-color: rgba(169,192,255,.3); background: linear-gradient(135deg, rgba(169,192,255,.1), rgba(186,170,255,.08) 55%, rgba(255,255,255,.025)); }
 .case-featured .case-number { grid-area: number; }
 .case-kicker { grid-area: kicker; margin: .05rem 0 .7rem; color: var(--accent); font-size: .75rem; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
 .case-featured h3 { grid-area: title; margin-bottom: 1rem; font-size: clamp(1.8rem, 3.1vw, 2.75rem); }
 .case-featured .case-summary { grid-area: summary; min-height: auto; margin-bottom: 0; font-size: 1.02rem; }
+.case-route { grid-area: route; display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .8rem; margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--text); font-size: .88rem; font-weight: 500; }
+.case-route-arrow { color: var(--accent-2); font-size: 1.2rem; }
+.case-route small { color: var(--muted); font-size: inherit; font-weight: 400; }
 .case-featured dl { grid-area: details; align-self: stretch; margin: 0; }
 .case-summary { min-height: 70px; margin: 0 0 1.25rem; }
 .case-card dl { margin: 0; }
@@ -344,7 +347,8 @@ p { color: var(--muted); }
   .section-heading { position: static; }
   .timeline-item { grid-template-columns: 210px 1fr; gap: 2rem; }
   .case-grid { grid-template-columns: 1fr; }
-  .case-featured { grid-template-columns: 1fr; grid-template-areas: "number" "kicker" "title" "summary" "details"; }
+  .case-featured { grid-template-columns: 1fr; grid-template-areas: "number" "kicker" "title" "summary" "route" "details"; }
+  .case-featured dl { margin-top: 1.25rem; }
   .case-summary { min-height: auto; }
   .stack-grid { grid-template-columns: 1fr; }
 }

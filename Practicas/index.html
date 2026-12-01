@@ -41,6 +41,13 @@
     .case-metric { margin-bottom: .4rem !important; color: #dce5f1 !important; font-size: .93rem !important; }
     .case-metric span { display: block; margin-bottom: .14rem; color: var(--accent-2); font-size: .68rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
     .footnote { max-width: 62ch; margin: 88px 0 0; border-top: 1px solid var(--line); padding-top: 1.2rem; color: var(--muted); font-family: "Newsreader", Georgia, serif; font-size: 1.05rem; font-style: italic; }
+    .preview-dialog { width: min(94vw, 1400px); max-width: none; max-height: 94dvh; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); }
+    .preview-dialog::backdrop { background: rgba(3, 8, 20, .86); }
+    .preview-dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .8rem; }
+    .preview-dialog-header h2 { margin: 0; font-size: 1.25rem; }
+    .preview-dialog-close { flex-shrink: 0; padding: .5rem .8rem; border: 1px solid rgba(169, 192, 255, .4); border-radius: 6px; background: transparent; color: var(--text); cursor: pointer; }
+    .preview-dialog-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .preview-dialog img { display: block; width: 100%; height: auto; }
     @media (max-width: 860px) { .hero { grid-template-columns: 1fr; gap: 1.6rem; padding: 70px 0 56px; } .hero-lead { max-width: 48ch; } .intro { grid-template-columns: 1fr; gap: .8rem; } .gallery { gap: 52px 1.5rem; } }
     @media (max-width: 600px) { .wrap { width: min(calc(100% - 32px), var(--wrap)); padding-top: 24px; padding-bottom: 62px; } .hero { padding: 52px 0 44px; } h1 { max-width: 12ch; font-size: clamp(2.65rem, 12vw, 3.45rem); } .hero-lead { border-left: 0; padding-left: 0; font-size: 1rem; } .intro { padding: 25px 0 38px; } .gallery { grid-template-columns: 1fr; gap: 42px; } .case-copy { grid-template-columns: 2.15rem minmax(0, 1fr); gap: .68rem; padding-top: .9rem; } .case h3 { font-size: 1.55rem; } .case p { font-size: .94rem; } .footnote { margin-top: 62px; font-size: 1rem; } }
   </style>
@@ -64,5 +71,13 @@
     </section>
     <p class="footnote">Se conservan previews anonimizados como evidencia de aprendizaje. Los archivos fuente no se publican en este sitio.</p>
   </main>
+  <dialog class="preview-dialog" aria-labelledby="preview-dialog-title">
+    <div class="preview-dialog-header">
+      <h2 id="preview-dialog-title"></h2>
+      <button class="preview-dialog-close" type="button">Cerrar <span aria-hidden="true">×</span></button>
+    </div>
+    <img alt="" />
+  </dialog>
+  <script src="../assets/js/practicas.js" defer></script>
 </body>
 </html>
